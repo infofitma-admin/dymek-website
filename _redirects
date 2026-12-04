@@ -2,3 +2,21 @@
 /optics  /optics-photonics  301
 /blog/*  /blog  301
 /cart  /  301
+# Old dymek.com (WordPress) addresses -> new pages
+/about-us            /about                                       301
+/about-us/*          /about                                       301
+/contact-us          /contact                                     301
+/contact-us/*        /contact                                     301
+/product/evg540-automated-wafer-bonding-system                /advanced-packaging-assembly                 301
+/product/evg510-wafer-bonding-system                          /advanced-packaging-assembly                 301
+/product/evg880-layerrelease-automated-layer-release-system   /advanced-packaging-assembly                 301
+/product/evg610-mask-alignment-system                         /wafer-processing-device-fabrication         301
+/product/lithoscale-maskless-exposure-lithography-system      /wafer-processing-device-fabrication         301
+/product/filmetrics-f20                                       /thin-film-thickness-measurement             301
+/product/filmetrics-f40                                       /thin-film-thickness-measurement             301
+/product/filmetrics-f54                                       /thin-film-thickness-measurement             301
+/product/phasecam-6010                                        /precision-optics-optical-manufacturing      301
+/product/*           /partners                                    301
+/product-category/*  /industries                                  301
+/en/*                /                                            301
+/index.php           /                                            301
