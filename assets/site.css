@@ -2335,3 +2335,23 @@ html:not([lang="en"]) .ask-btn{padding:0 12px}
 .pd-logo-dk{background:#1d2b22}
 .pd-chips span{font-size:.75rem;padding:.25rem .6rem;border-radius:10px;background:var(--bg-2,#f2f5ef);color:var(--dark);border:1px solid var(--line)}
 .stats .stat b{color:var(--forest)}.stats .stat span{color:var(--muted)}
+
+/* Cleaner look: fewer labels and numbers, facts shown once, shorter phone hero */
+.topbar .tb-r{margin-left:auto}
+.fx .finder>.chips .chip::before,.ed-list a::before,.value::before,.values.ops .value::before{content:none!important;display:none!important}
+.ed-list a{padding-left:0}
+.spec-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.acc summary{grid-template-columns:minmax(0,1fr) 40px}
+.ix-index a{grid-template-columns:minmax(0,1fr) auto}
+.ix-index .ix-n,.ix-index b,.ix-index small{grid-column:auto}
+@media (max-width:860px){.spec-row{grid-template-columns:1fr}.spec-row .sec-body{grid-column:auto}}
+@media (max-width:760px){.ix-index a{grid-template-columns:1fr}.ix-index small{grid-column:auto}.topbar{display:none}}
+@media (max-width:700px){
+  .hx{padding-top:28px}
+  .hx-in{gap:var(--s-4)}
+  .hx h1{font-size:2.125rem;margin-top:0}
+  .hx .lead{font-size:1rem}
+  .hx .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .hx .btn{min-height:48px;padding-inline:10px;font-size:.9375rem;white-space:normal;text-align:center;justify-content:center}
+  .hx-stage{margin-top:28px}
+}
