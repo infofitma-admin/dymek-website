@@ -4,7 +4,7 @@ import type { Config, Context } from "@netlify/edge-functions";
 const PASSWORD = "Dymo";
 const COOKIE = "dymek_access";
 const MAX_AGE = 60 * 60 * 24 * 30; // stay unlocked for 30 days
-const PUBLIC = ["/assets/dymek-logo.webp", "/assets/dymek-mark.webp", "/assets/ill/coming-soon.webp", "/assets/favicon.png", "/favicon.ico"];
+const PUBLIC = ["/assets/dymek-logo.webp", "/assets/dymek-mark.webp", "/assets/favicon.png", "/favicon.ico"];
 
 async function token(): Promise<string> {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dymek-gate:" + PASSWORD));
@@ -30,20 +30,20 @@ function page(next: string, error: boolean): Response {
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{font-family:Figtree,system-ui,sans-serif;color:#1B2E0A;background:#F6F8F1}
-.wrap{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;max-width:1280px;margin:0 auto;padding:40px 48px}
-.copy{max-width:520px}
-.logo{height:48px;width:auto;display:block;margin-bottom:56px}
+.wrap{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:48px 24px}
+.copy{width:100%;max-width:640px;text-align:center}
+.logo{height:52px;width:auto;display:block;margin:0 auto 48px}
 h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;margin-bottom:18px;text-wrap:balance}
-.lead{color:#4E5A44;font-size:18px;line-height:1.6;margin-bottom:32px}
-.contact{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.lead{color:#4E5A44;font-size:18px;line-height:1.6;max-width:560px;margin:0 auto 32px}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:32px}
 .contact a{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:14px;background:#fff;border:1.5px solid #D9E3CC;color:#1B2E0A;font:600 15px Figtree,sans-serif;text-decoration:none;transition:border-color .2s,background .2s}
 .contact a:hover{border-color:#7BB54E}
 .contact a.main{background:#1B2E0A;border-color:#1B2E0A;color:#fff}
 .contact a.main:hover{background:#2C4714}
 .contact svg{width:18px;height:18px;flex:none}
-.offices{font-size:14px;line-height:1.7;color:#6B7661;padding-top:24px;border-top:1px solid #DDE5D2;margin-bottom:24px}
+.offices{font-size:14px;line-height:1.7;color:#6B7661;padding-top:24px;border-top:1px solid #DDE5D2;max-width:520px;margin:0 auto 24px}
 .offices b{color:#1B2E0A;font-weight:600}
-details{max-width:340px}
+details{max-width:340px;margin:0 auto}
 summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:#5A6650;text-decoration:underline;text-underline-offset:3px;display:inline-block}
 summary::-webkit-details-marker{display:none}
 form{display:grid;gap:10px;margin-top:12px}
@@ -52,15 +52,10 @@ input:focus{border-color:#7BB54E;box-shadow:0 0 0 4px rgba(123,181,78,.18)}
 button{height:48px;border:0;border-radius:12px;background:#B7E07F;color:#1B2E0A;font:700 15px Montserrat,sans-serif;cursor:pointer}
 button:hover{background:#A6D46A}
 .err{color:#B3261E;font-size:14px;font-weight:500}
-.photo{position:relative;height:min(78vh,720px);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,46,10,.45)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .foot{margin-top:28px;font-size:13px;color:#8A9580}
 @media (max-width:900px){
-.wrap{grid-template-columns:1fr;gap:0;padding:24px 16px 32px;align-items:start}
-.copy{display:contents}
-.logo{order:-2;margin-bottom:22px;height:42px}
-.photo{order:-1;height:260px;border-radius:20px;margin-bottom:28px}
-.photo img{object-position:50% 52%}
+.wrap{padding:32px 16px}
+.logo{margin-bottom:32px;height:44px}
 .lead{font-size:16px}
 .contact a{flex:1 1 100%;justify-content:center}
 }
@@ -84,7 +79,6 @@ ${error ? '<div class="err" role="alert">Incorrect password. Please try again.</
 </form></details>
 <div class="foot">&copy; Dymek Company Ltd.</div>
 </div>
-<div class="photo"><img src="/assets/ill/coming-soon.webp" alt="Engineers checking a surface measurement on an aircraft engine part" width="1000" height="1204"></div>
 </div>
 </body></html>`;
   return new Response(html, {
