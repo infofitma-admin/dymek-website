@@ -450,3 +450,28 @@ function open(btn){close();last=btn;var c=JSON.parse(btn.dataset.cal),q=encodeUR
 d.addEventListener("click",function(e){var b=e.target.closest("[data-cal]");if(b){e.preventDefault();e.stopPropagation();if(pop&&last===b)close();else open(b);return}if(pop&&!e.target.closest(".cal-pop"))close()});
 d.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 addEventListener("resize",close);})();
+
+/* Even out wrapped tag rows so no single tag sits alone on the last line */
+(function(){
+  var SEL='nav.jump,.chips,.tp-trust,.seg,.evc-acts,.c-hero-facts,.flap-subs,.q-pick';
+  function rows(el){var t={},n=0;Array.prototype.forEach.call(el.children,function(k){var r=k.getBoundingClientRect();if(r.width>0){var y=Math.round(r.top);if(!t[y]){t[y]=1;n++}}});return n}
+  function balance(el){
+    el.style.maxWidth='';
+    var full=el.getBoundingClientRect().width,n=rows(el);
+    if(n<2||full<1)return;
+    var lo=full*0.4,hi=full;
+    for(var i=0;i<14;i++){var mid=(lo+hi)/2;el.style.maxWidth=mid+'px';if(rows(el)>n)lo=mid;else hi=mid}
+    el.style.maxWidth=Math.ceil(hi+1)+'px';
+    var kids=Array.prototype.filter.call(el.children,function(k){return k.getBoundingClientRect().width>0});
+    var last=kids[kids.length-1],prev=kids[kids.length-2];
+    if(last&&prev&&Math.round(last.getBoundingClientRect().top)!==Math.round(prev.getBoundingClientRect().top)){
+      el.style.maxWidth='';kids.forEach(function(k){k.style.flexGrow='1';k.style.justifyContent='center';k.style.textAlign='center'});
+    }
+    var cs=getComputedStyle(el);
+    if(cs.justifyContent==='center'||getComputedStyle(el.parentElement).textAlign==='center'){el.style.marginLeft='auto';el.style.marginRight='auto'}
+  }
+  function run(){document.querySelectorAll(SEL).forEach(function(el){var cs=getComputedStyle(el);if(cs.display.indexOf('flex')>-1&&cs.flexWrap==='wrap')balance(el)})}
+  var tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+  window.addEventListener('load',run);run();
+})();
