@@ -2462,3 +2462,16 @@ html body .lf-was{color:#385E15}
 html body .tp-hero span.u{color:#385E15!important}
 @media (min-width:561px) and (max-width:1023px){html body a:has(>.ix-thumb){grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}}
 .proj-head{margin-bottom:var(--s-6)}
+/* When the form drops below, keep the mascot beside the heading, not alone */
+html body .contact-grid>.txt:has(>img){position:sticky;top:120px}
+@media (max-width:900px){html body .contact-grid>.txt:has(>img){position:static}}
+@media (min-width:0px){
+  html body .contact-grid>.txt:has(>img){grid-template-columns:auto minmax(0,1fr)!important;column-gap:var(--s-5);align-items:center}
+  html body .contact-grid>.txt:has(>img)>:not(img){grid-column:2}
+  html body .contact-grid>.txt:has(>img)>img{grid-column:1;grid-row:1 / span 3;width:clamp(88px,18vw,140px)!important;height:auto;align-self:center}
+}
+/* About journey: mascot first, pointing at the heading and text */
+html body #journey .txt:has(>img){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s-5);align-items:center}
+html body #journey .txt:has(>img)>:not(img){grid-column:2}
+html body #journey .txt:has(>img)>img{grid-column:1;grid-row:1 / span 2;width:clamp(88px,14vw,160px)!important;height:auto;margin:0!important}
+@media (min-width:901px){html body #journey .txt:has(>img){position:sticky;top:120px}}
