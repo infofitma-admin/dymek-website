@@ -1,0 +1,101 @@
+{
+  "note": "Trade shows for the Events page. scripts/update_events.py rebuilds events.html from this file every day. Dates are checked against each organiser page listed in check_url.",
+  "events": [
+    {
+      "id": "semicon-japan",
+      "name": "SEMICON Japan 2026",
+      "tag": "Semiconductor",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "hours": "10:00–17:00 daily",
+      "venue": "Tokyo Big Sight, Tokyo, Japan",
+      "url": "https://www.semiconjapan.org/",
+      "check_url": "https://www.semiconjapan.org/en",
+      "desc": "The 50th SEMICON Japan, covering front-end and back-end equipment, materials, advanced packaging and smart manufacturing. Dymek has exhibited at SEMICON Japan before.",
+      "img": "assets/events/ev-tokyo.webp",
+      "img_alt": "Tokyo skyline at dusk"
+    },
+    {
+      "id": "semicon-korea",
+      "name": "SEMICON Korea 2027",
+      "tag": "Semiconductor",
+      "start": "2027-02-17",
+      "end": "2027-02-19",
+      "venue": "COEX, Seoul, South Korea",
+      "url": "https://www.semiconkorea.org/",
+      "check_url": "https://www.semiconkorea.org/en",
+      "desc": "Korea’s largest semiconductor show, with memory, fab equipment, materials and advanced packaging makers from around the world.",
+      "img": "",
+      "img_alt": "Seoul skyline with Lotte World Tower",
+      "img_src": "https://images.unsplash.com/photo-1504107435030-c7cd582601b8"
+    },
+    {
+      "id": "laser-photonics-china",
+      "name": "LASER World of PHOTONICS CHINA 2027",
+      "tag": "Photonics",
+      "start": "2027-03-08",
+      "end": "2027-03-10",
+      "venue": "Shanghai New International Expo Centre, China",
+      "url": "https://www.world-of-photonics-china.com.cn/en",
+      "check_url": "https://www.world-of-photonics-china.com.cn/en",
+      "desc": "Lasers, optics and photonics for manufacturing, held each spring in Shanghai.",
+      "img": "",
+      "img_alt": "Riverside city buildings in warm evening light",
+      "img_src": "https://images.unsplash.com/photo-1579765694323-9687a3dc8974"
+    },
+    {
+      "id": "semicon-china",
+      "name": "SEMICON China 2027",
+      "tag": "Semiconductor",
+      "start": "2027-03-24",
+      "end": "2027-03-26",
+      "venue": "Shanghai New International Expo Centre, China",
+      "url": "https://www.semiconchina.org/",
+      "check_url": "https://www.semiconchina.org/en/1",
+      "desc": "The largest semiconductor show in China: fab equipment, materials, advanced packaging and test.",
+      "img": "",
+      "img_alt": "Shanghai skyline at sunset over the river",
+      "img_src": "https://images.unsplash.com/photo-1765031435280-8038878a448f"
+    },
+    {
+      "id": "semicon-sea",
+      "name": "SEMICON Southeast Asia 2027",
+      "tag": "Semiconductor",
+      "start": "2027-05-25",
+      "end": "2027-05-27",
+      "venue": "MITEC, Kuala Lumpur, Malaysia",
+      "url": "https://www.semiconsea.org/",
+      "check_url": "https://semiconsea.org/Event-Overview",
+      "desc": "The regional show for Southeast Asia’s chip, packaging, assembly and test industry.",
+      "img": "assets/events/ev-kl.webp",
+      "img_alt": "Kuala Lumpur skyline at dusk"
+    },
+    {
+      "id": "semicon-taiwan",
+      "name": "SEMICON Taiwan 2027",
+      "tag": "Semiconductor",
+      "start": "2027-08-18",
+      "end": "2027-08-20",
+      "venue": "TaiNEX 1, Nangang, Taipei, Taiwan",
+      "url": "https://www.semicontaiwan.org/",
+      "check_url": "https://www.semicontaiwan.org/en",
+      "desc": "A key show for advanced packaging, heterogeneous integration and fab technology. Moved to August in 2027.",
+      "img": "assets/events/ev-taipei.webp",
+      "img_alt": "Taipei skyline at sunset"
+    },
+    {
+      "id": "cioe",
+      "name": "CIOE 2027",
+      "tag": "Photonics",
+      "start": "2027-09-08",
+      "end": "2027-09-10",
+      "venue": "Shenzhen World Exhibition & Convention Center, China",
+      "url": "https://www.cioe.cn/en/",
+      "check_url": "https://www.cioe.cn/en/",
+      "desc": "The China International Optoelectronic Exposition: optical communication, precision optics, lasers, infrared, sensing and displays.",
+      "img": "",
+      "img_alt": "Shenzhen skyline at sunset",
+      "img_src": "https://images.unsplash.com/photo-1638150506280-c9edd8f690a3"
+    }
+  ]
+}

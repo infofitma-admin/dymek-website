@@ -9,7 +9,7 @@ function save(){try{sessionStorage.setItem(KEY,JSON.stringify(history.slice(-MAX
 var SUGG=[
   "Is Dymek the right partner for my application?",
   "Which industries and processes do you support?",
-  "What is hybrid bonding, in simple terms?",
+  "How does hybrid bonding work?",
   "Where is your nearest office to Penang?",
   "How does a feasibility test with Dymek work?",
   "Help me request a quote"

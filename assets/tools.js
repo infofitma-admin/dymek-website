@@ -1,4 +1,4 @@
-/* Dymek free engineering tools. Plain JS, runs fully in the browser. */
+/* Dymek free engineering tools. Runs fully in the browser. */
 (function(){
 "use strict";
 var d=document,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return[].slice.call((c||d).querySelectorAll(s))};

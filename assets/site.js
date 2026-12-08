@@ -93,12 +93,12 @@ if(fdata&&$("#finder")){
     $("#fp-title",panel).textContent=it.t; $("#fp-desc",panel).textContent=it.d;
     $("#fp-list",panel).innerHTML=it.l.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
     var a=$("#fp-link",panel); a.href=it.u; setLabel(a,"Explore "+it.s);
-    var im=$("#fp-img",panel); if(im&&it.img) im.src="assets/ill/"+it.img+".webp?v=5";
+    var im=$("#fp-img",panel); if(im&&it.img){im.src="assets/ill/"+it.img+".webp?v=6";im.alt=it.t;}
     var subs=$("#fp-subs",panel); subs.innerHTML=(it.sub||[]).map(function(s){return '<a class="chip" href="'+s[1]+'">'+esc(s[0])+'</a>'}).join(""); subs.hidden=!(it.sub&&it.sub.length);
   }
   chips.forEach(function(c,i){c.addEventListener("click",function(){show(i)});
     c.addEventListener("keydown",function(e){if(/Arrow(Right|Left|Down|Up)/.test(e.key)){e.preventDefault();var n=(i+(/Right|Down/.test(e.key)?1:-1)+chips.length)%chips.length;chips[n].focus();show(n)}})});
-  fdata.forEach(function(it){if(it.img){var p=new Image();p.src="assets/ill/"+it.img+".webp?v=5"}});
+  fdata.forEach(function(it){if(it.img){var p=new Image();p.src="assets/ill/"+it.img+".webp?v=6"}});
   show(0);
 }
 
@@ -423,7 +423,8 @@ if(cur!=="en"){d.documentElement.lang=cur;load(cur,function(c){dict=c;apply()})}
 /* events: countdown + "meet us there" prefill */
 (function(){var d=document,c=d.querySelector(".ev-count[data-count]");
 if(c){var t=new Date(c.dataset.count+"T09:00:00+09:00"),f=function(){var s=Math.max(0,(t-Date.now())/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60);c.innerHTML=s?"<span><b>"+D+"</b>days</span><span><b>"+H+"</b>hours</span><span><b>"+M+"</b>minutes</span>":"<span><b>Now</b>on</span>"};f();setInterval(f,30000)}
-d.addEventListener("click",function(e){var a=e.target.closest("[data-meet]");if(!a)return;var s=d.getElementById("e-show");if(s){s.value=a.dataset.meet;var fl=s.closest(".field");if(fl)fl.classList.remove("invalid")}});})();
+d.addEventListener("click",function(e){var a=e.target.closest("[data-meet]");if(!a)return;var s=d.getElementById("e-show");if(s){s.value=a.dataset.meet;var fl=s.closest(".field");if(fl)fl.classList.remove("invalid")}});
+var now=new Date().toISOString().slice(0,10);d.querySelectorAll(".evc[data-end]").forEach(function(x){if(x.dataset.end<now)x.hidden=true});})();
 
 /* add-to-calendar popup: Google, Outlook, Office 365, Yahoo, Apple/other (.ics) */
 (function(){var d=document,pop=null,last=null;

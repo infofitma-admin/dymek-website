@@ -2482,8 +2482,8 @@ html body #journey .txt:has(>img)>img{grid-column:1;grid-row:1 / span 2;width:cl
 /* Readable text: dark body text, brand green for headings, links and accents */
 .nav-a,.site-head nav a,.site-head nav button{color:var(--ink)}
 .nav-a:hover,.site-head nav a:hover,.site-head nav button:hover{color:#385E15}
-main p a:not(.btn):not(.link-arrow),main li a:not(.btn):not(.link-arrow),main td a:not(.btn){color:#385E15;text-decoration:underline;text-underline-offset:2px}
-main p a:not(.btn):hover,main li a:not(.btn):hover{color:#528723}
+main p a:not(.btn),main :is(article,.prose,.sec-body) li a:not(.btn),main td a:not(.btn){color:#385E15;text-decoration:underline;text-underline-offset:2px}
+main p a:not(.btn):hover,main :is(article,.prose,.sec-body) li a:not(.btn):hover{color:#528723}
 .mv p{color:var(--ink)}
 code{color:var(--ink)}
 /* Highlight words that really stand out */
@@ -2497,3 +2497,24 @@ html body a.mail:hover{color:#385E15}
 html body .pm-track a:hover{color:#385E15}
 html body .pm-row.rev .pm-track a:hover{color:#528723;-webkit-text-stroke-color:transparent}
 html body a.mail,html body a.mail:visited{color:#528723}
+main>section:first-child:not(.hx):not(.ev-hero):not(.c-hero):not(.band){padding-top:clamp(48px,6vw,80px)}
+main>article:first-child{padding-top:clamp(32px,4vw,48px)}
+/* One button style everywhere, same as the home page */
+html body .btn{--bg:#528723!important;--bg2:#385E15!important;--fg:#FFFFFF!important;--edge:#385E15!important;background:var(--bg)!important;color:var(--fg)!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(56,94,21,.08),0 10px 22px -12px rgba(56,94,21,.35)!important}
+html body .btn:hover{background:var(--bg2)!important;color:var(--fg)!important}
+html body .btn.btn-2,html body .btn.btn-ghost{--bg:#DDEDBE!important;--bg2:#528723!important;--fg:#385E15!important}
+html body .btn.btn-2:hover,html body .btn.btn-ghost:hover{--fg:#FFFFFF!important}
+html body .btn *{color:inherit!important}
+html body .copy-btn{background:#DDEDBE;color:#385E15;border:1px solid transparent;border-radius:10px;font-weight:700}
+html body .copy-btn:hover{background:#528723;color:#FFFFFF}
+html body .pd-add{background:#DDEDBE;color:#385E15;border-radius:10px;font-weight:700}
+html body .pd-add:hover{background:#528723;color:#FFFFFF}
+html body .pd-add.on,html body .pd-add[aria-pressed="true"]{background:#528723;color:#FFFFFF}
+.sec-head:has(>a.btn-2):not(:has(>div>p)){row-gap:0}
+.sec-head:has(>a.btn-2):not(:has(>div>p))>a.btn-2{grid-column:2;grid-row:2;justify-self:end;align-self:end;margin-bottom:.6rem}
+.c-foot .btn,.card .btn{align-self:flex-start}
+.mega-feat .btn{margin-top:6px;align-self:flex-start}
+html body .mega-feat .btn{padding:10px 18px!important;display:inline-flex;width:auto}
+html body .mega-feat{display:flex;flex-direction:column;align-items:flex-start}
+html body .office .mail,html body a.mail{color:#385E15}
+html body .ev-count span{color:#FFFFFF!important}
